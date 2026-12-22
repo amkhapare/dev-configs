@@ -1,3 +1,6 @@
+local diffopt = "internal,filler,closeoff,indent-heuristic,algorithm:histogram,linematch:60"
+if vim.fn.has("nvim-0.12") == 1 then diffopt = diffopt .. ",inline:char" end
+
 ---@type LazySpec
 return {
   "AstroNvim/astrocore",
@@ -10,6 +13,9 @@ return {
       highlighturl = true,
       notifications = true,
     },
+    diagnostics = {
+      float = { border = "rounded", source = true },
+    },
     options = {
       opt = {
         relativenumber = true,
@@ -17,34 +23,7 @@ return {
         spell = false,
         signcolumn = "yes",
         wrap = false,
-      },
-    },
-    mappings = {
-      n = {
-        ["]b"] = { function() require("astrocore.buffer").nav(vim.v.count1) end, desc = "Next buffer" },
-        ["[b"] = { function() require("astrocore.buffer").nav(-vim.v.count1) end, desc = "Previous buffer" },
-        ["<Leader>bd"] = {
-          function()
-            require("astroui.status.heirline").buffer_picker(
-              function(bufnr) require("astrocore.buffer").close(bufnr) end
-            )
-          end,
-          desc = "Close buffer from tabline",
-        },
-        ["gl"] = { function() vim.diagnostic.open_float() end, desc = "Show line diagnostics" },
-      },
-    },
-    autocmds = {
-      diagnostic_float_config = {
-        {
-          event = "VimEnter",
-          desc = "Configure diagnostic float",
-          callback = function()
-            vim.diagnostic.config({
-              float = { border = "rounded", source = true },
-            })
-          end,
-        },
+        diffopt = diffopt,
       },
     },
   },

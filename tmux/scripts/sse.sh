@@ -5,18 +5,16 @@ source $HOME/development/local-dev/dev-configs/tmux/scripts/util.sh
 SESSION="SSE"
 
 if session_exists $SESSION; then
-    tmux new-session -d -s $SESSION
-    tmux rename-window -t 1 "SSE"
-    tmux send-keys -t "SSE" "sse" C-m
-    tmux new-window -n "IDE"
-    tmux select-window -t 2
-    tmux send-keys -t "IDE" "sse; nvim ." C-m
+    tmux new-session -d -s $SESSION -n "SSE"
+    tmux send-keys -t "$SESSION:SSE" "sse" C-m
+    tmux new-window -t "$SESSION:2" -n "IDE"
+    tmux send-keys -t "$SESSION:IDE" "sse; nvim ." C-m
     sleep 2
-    tmux send-keys -t "IDE" " ac"
+    tmux send-keys -t "$SESSION:IDE" " ac"
     if [ -n "$TMUX" ]; then
-        tmux switch-client -t $SESSION:1
+        tmux switch-client -t "$SESSION:1"
     else
-        tmux attach-session -t $SESSION:1
+        tmux attach-session -t "$SESSION:1"
     fi
 else
     echo "Active $SESSION session exists..."

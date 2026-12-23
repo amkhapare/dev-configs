@@ -26,5 +26,29 @@ return {
         diffopt = diffopt,
       },
     },
+    mappings = {
+      n = {
+        ["<C-\\>"] = {
+          function()
+            if vim.fn.winnr("$") > 1 or not vim.env.TMUX_PANE then
+              vim.cmd.wincmd("p")
+            else
+              vim.system({ "tmux", "last-pane", "-t", vim.env.TMUX_PANE })
+            end
+          end,
+          desc = "Go to previous pane",
+        },
+        ["<C-Space>"] = {
+          function()
+            if vim.env.TMUX_PANE then
+              vim.system({ "tmux", "select-pane", "-t", "{next}" })
+            else
+              vim.cmd.wincmd("w")
+            end
+          end,
+          desc = "Go to next pane",
+        },
+      },
+    },
   },
 }

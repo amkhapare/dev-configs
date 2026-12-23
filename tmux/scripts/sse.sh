@@ -10,7 +10,7 @@ if session_exists $SESSION; then
     tmux new-window -t "$SESSION:2" -n "IDE"
     tmux send-keys -t "$SESSION:IDE" "sse; nvim ." C-m
     sleep 2
-    tmux send-keys -t "$SESSION:IDE" " ac"
+    tmux send-keys -t "$SESSION:IDE" "cp"
     if [ -n "$TMUX" ]; then
         tmux switch-client -t "$SESSION:1"
     else
